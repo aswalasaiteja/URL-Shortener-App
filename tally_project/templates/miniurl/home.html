@@ -1,0 +1,94 @@
+{% extends 'miniurl/base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class = "row">
+            <div class = col-lg-4>
+
+            <div class = "mt-150 shadow">
+                  <div class = "alert alert-success bg-nav">
+            <h2 class = 'text-light' style = 'font-size:25px'>Generate Short Url</h2>
+
+                </div>
+                <div class = 'card-body'>
+                    <form action = "{% url 'add-url' %}" method = 'POST'>
+                         {% csrf_token %}
+                        {{ form.as_p }}
+                        <input type="submit" class = "btn btn-primary btn-block-btn-lg"  value = "GENERATE" >
+                 </form>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class = "col-lg-1"></div>
+        <div class = "col-lg-7">
+  {% if schedules|length == 0 %}
+         <div class = "card mt-150">
+
+
+              <div class="card-body">
+                  <br>
+                  <br>
+                        <div class="alert alert-dark text-dark text-center">
+                        <p class="" style="font-size: 30px">No Url Exist </p>
+                    </div>
+
+                  <br>
+                  <br>
+
+              </div>
+                    {% else %}
+                    <div class="mt-100">
+
+                <div class = "alert alert-success bg-nav">
+            <h2 class = 'text-light' style = 'font-size:25px'>Shortened Urls</h2>
+
+                </div>
+                <div class = "card">
+                    <!--{{ schedules}}+-->
+
+                <table class="table table-hover ">
+                      <thead>
+                        <tr>
+                          <th scope="col">#</th>
+                          <th scope="col">Created On</th>
+                          <th scope="col">Shortened Url</th>
+                          <th scope="col">Count</th>
+                          <th scope="col">Delete</th>
+
+                        </tr>
+                      </thead>
+                      <tbody>
+
+
+                    {% for schedule in schedules %}
+                            <tr>
+                         <th scope="row"> {{ forloop.counter }}</th>
+                            <td>{{ schedule.created_at }}</td>
+                            <td>{{ surl }}{{ schedule.short_url }}</td>
+                            <td>{{ schedule.count }}</td>
+                            <td><a href="/miniurl/delete-url/{{schedule.id}}" class ="btn btn-outline-danger" >❌</a></td>
+                            </tr>
+                            {% endfor %}
+
+
+                      </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+                    {% endif %}
+
+         </div>
+
+
+            </div>
+
+  </div>
+</div>
+{% endblock %}

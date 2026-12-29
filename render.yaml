@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: url-shortener-app
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && cd tally_project && python manage.py collectstatic --noinput
+    startCommand: cd tally_project && python manage.py migrate --noinput && gunicorn tally_project.wsgi:application
+    healthCheckPath: /miniurl/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        sync: false
